@@ -78,14 +78,14 @@ Cada archivo pendiente trae en su comentario superior **qué debe mostrar y el c
 | 07 | Historial | `features/history/history_screen.dart` | HU-06 | Semana/mes, agrupado por día, con el estado de cada toma |
 
 **Otras tareas pendientes**
-- [ ] Primera compilación y prueba en celular o emulador (el código base aún no se ha ejecutado).
-- [ ] Configurar permisos y receptores de notificaciones en Android → `docs/03_manual_tecnico/configuracion_android.md`.
-- [ ] Agregar el logo en `assets/images/logo.png`.
-- [ ] Decidir si habrá pantalla para **crear usuarios** (el diseño de Figma no la incluye; hoy solo existe el usuario de ejemplo).
-- [ ] Probar el flujo completo con los casos de `docs/03_manual_tecnico/casos_de_prueba.md`.
-- [ ] Pruebas automáticas de repositorios y servicios.
-- [ ] Manual técnico en PDF → `tools/generar_manual_pdf.sh` (necesita pandoc y xelatex).
-- [ ] Subir a `docs/` los PDF de las actividades 2 y 4.
+- Primera compilación y prueba en celular o emulador (el código base aún no se ha ejecutado).
+- Configurar permisos y receptores de notificaciones en Android → `docs/03_manual_tecnico/configuracion_android.md`.
+- Agregar el logo en `assets/images/logo.png`.
+- Decidir si habrá pantalla para **crear usuarios** (el diseño de Figma no la incluye; hoy solo existe el usuario de ejemplo).
+- Probar el flujo completo con los casos de `docs/03_manual_tecnico/casos_de_prueba.md`.
+- Pruebas automáticas de repositorios y servicios.
+- Manual técnico en PDF → `tools/generar_manual_pdf.sh` (necesita pandoc y xelatex).
+- Subir a `docs/` los PDF de las actividades 2 y 4.
 
 ## 4. Usuario de demostración
 La primera vez que se abre la app se crean datos de ejemplo (se apagan en `lib/core/constants.dart` con `sembrarDatosDemo = false`):
