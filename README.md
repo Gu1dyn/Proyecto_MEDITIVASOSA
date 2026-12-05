@@ -61,7 +61,15 @@ flowchart LR
   N((Notificación)) --> R
 ```
 
-**Modelo de datos:** `docs/03_manual_tecnico/diagrama_er.md` · **Clases:** `docs/03_manual_tecnico/diagrama_de_clases.md`
+**Modelo de datos (SQLite, 6 tablas)**
+```mermaid
+erDiagram
+  USUARIO ||--o{ ADULTO_MAYOR : registra
+  ADULTO_MAYOR ||--o{ TRATAMIENTO : tiene
+  MEDICAMENTO ||--o{ TRATAMIENTO : se_usa_en
+  TRATAMIENTO ||--o{ RECORDATORIO : programa
+  RECORDATORIO ||--o{ HISTORIAL : registra
+```
 
 ## 3. Lo que falta por desarrollar
 
@@ -100,12 +108,50 @@ Incluye 3 medicamentos (Losartán, Metformina, Atorvastatina) con horarios y el 
 
 ## 5. Cómo ejecutar
 ```bash
-flutter create . --platforms=android   # solo la primera vez
-# Configurar Android: docs/03_manual_tecnico/configuracion_android.md
+flutter create . --platforms=android   # solo la primera vez (genera la carpeta android/)
 flutter pub get
 flutter test
 flutter run
 ```
+
+### Configuración de Android (necesaria para las notificaciones)
+Después de `flutter create`, editar estos archivos:
+
+**`android/app/src/main/AndroidManifest.xml`** — dentro de `<manifest>`, antes de `<application>`:
+```xml
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+<uses-permission android:name="android.permission.VIBRATE"/>
+```
+y dentro de `<application>`:
+```xml
+<receiver android:exported="false"
+    android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"/>
+<receiver android:exported="false"
+    android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+  <intent-filter>
+    <action android:name="android.intent.action.BOOT_COMPLETED"/>
+    <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+    <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+    <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+  </intent-filter>
+</receiver>
+```
+
+**`android/app/build.gradle`** (o `build.gradle.kts`):
+```gradle
+android {
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+}
+```
+`minSdkVersion` debe ser 21 o mayor.
 
 ## 6. Reglas para trabajar en equipo
 1. **Una rama por pantalla:** `feature/home`, `feature/medicamentos`, `feature/horarios`, `feature/historial`, `feature/recordatorio`. Se integra a `main` con *pull request* (hay plantilla en `.github/`).
