@@ -68,7 +68,7 @@ flowchart LR
 Cada archivo pendiente trae en su comentario superior **qué debe mostrar y el código exacto para conectarse a los datos**. No hay que tocar la base de datos para construir la interfaz.
 
 | # | Pantalla | Archivo | Historia | Qué debe hacer | 
-|---|---|---|---|---|---| 
+|---|---|---|---|---|
 | 01 | Inicio | `features/home/home_screen.dart` | HU-02 | Saludo, progreso del día, próxima toma con "Ya lo tomé", lista "Más tarde" | 
 | 02 | Mis medicamentos | `features/medications/medications_screen.dart` | HU-03 | Listar medicamentos, cambiar horario y eliminar (con PIN) | 
 | 03 | Agregar medicamento | `features/medications/add_medication_screen.dart` | HU-03 | Formulario con validación (paso 1 de 2) |
