@@ -67,15 +67,15 @@ flowchart LR
 
 Cada archivo pendiente trae en su comentario superior **qué debe mostrar y el código exacto para conectarse a los datos**. No hay que tocar la base de datos para construir la interfaz.
 
-| # | Pantalla | Archivo | Historia | Qué debe hacer | Responsable |
-|---|---|---|---|---|---|
-| 01 | Inicio | `features/home/home_screen.dart` | HU-02 | Saludo, progreso del día, próxima toma con "Ya lo tomé", lista "Más tarde" | ________ |
-| 02 | Mis medicamentos | `features/medications/medications_screen.dart` | HU-03 | Listar medicamentos, cambiar horario y eliminar (con PIN) | ________ |
-| 03 | Agregar medicamento | `features/medications/add_medication_screen.dart` | HU-03 | Formulario con validación (paso 1 de 2) | ________ |
-| 04 | Horario de toma | `features/schedules/schedule_config_screen.dart` | HU-04 | Días, horas, recordatorio, fecha de inicio; guardar o editar | ________ |
-| 05 | Recordatorio | `features/reminder/reminder_screen.dart` | HU-05 | "Ya lo tomé", "Recordar en 10 min", "No lo tomé" | ________ |
-| 06 | Horarios | `features/schedules/schedules_screen.dart` | HU-04 | Horarios agrupados por día, "Cambiar horario", "Añadir horario" | ________ |
-| 07 | Historial | `features/history/history_screen.dart` | HU-06 | Semana/mes, agrupado por día, con el estado de cada toma | ________ |
+| # | Pantalla | Archivo | Historia | Qué debe hacer | 
+|---|---|---|---|---|---| 
+| 01 | Inicio | `features/home/home_screen.dart` | HU-02 | Saludo, progreso del día, próxima toma con "Ya lo tomé", lista "Más tarde" | 
+| 02 | Mis medicamentos | `features/medications/medications_screen.dart` | HU-03 | Listar medicamentos, cambiar horario y eliminar (con PIN) | 
+| 03 | Agregar medicamento | `features/medications/add_medication_screen.dart` | HU-03 | Formulario con validación (paso 1 de 2) |
+| 04 | Horario de toma | `features/schedules/schedule_config_screen.dart` | HU-04 | Días, horas, recordatorio, fecha de inicio; guardar o editar |
+| 05 | Recordatorio | `features/reminder/reminder_screen.dart` | HU-05 | "Ya lo tomé", "Recordar en 10 min", "No lo tomé" | 
+| 06 | Horarios | `features/schedules/schedules_screen.dart` | HU-04 | Horarios agrupados por día, "Cambiar horario", "Añadir horario" | 
+| 07 | Historial | `features/history/history_screen.dart` | HU-06 | Semana/mes, agrupado por día, con el estado de cada toma |
 
 **Otras tareas pendientes**
 - [ ] Primera compilación y prueba en celular o emulador (el código base aún no se ha ejecutado).
