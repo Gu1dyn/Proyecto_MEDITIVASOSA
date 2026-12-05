@@ -3,7 +3,7 @@
 Aplicación móvil (Android) para la **administración y recordatorio de medicamentos** de adultos mayores de Tibasosa, Boyacá.
 Proyecto académico — Corporación Universitaria Iberoamericana, Ingeniería de Software.
 
-## 1. Qué incluye el código
+## 1. Qué Incluye el Código
 
 | Componente | Archivos | Estado |
 |---|---|---|
@@ -20,7 +20,7 @@ Proyecto académico — Corporación Universitaria Iberoamericana, Ingeniería d
 | Pruebas unitarias de modelos | `test/modelos_test.dart` | ✅ Listo |
 | Pantallas 01 a 07 | `lib/features/*` | 🔧 **Pendientes** (ver sección 3) |
 
-## 2. Cómo está integrado (arquitectura)
+## 2. Cómo está Integrado (Arquitectura)
 
 ```
 Pantalla (features) ──▶ Repositorio (data/repositories) ──▶ SQLite (data/database.dart)
@@ -47,7 +47,7 @@ lib/
     └── history/     history_screen 🔧
 ```
 
-**Flujo de navegación ya conectado**
+**Flujo de Navegación ya Conectado**
 ```mermaid
 flowchart LR
   L[00 Login] --> S[MainShell]
@@ -61,7 +61,7 @@ flowchart LR
   N((Notificación)) --> R
 ```
 
-**Modelo de datos (SQLite, 6 tablas)**
+**Modelo de Datos (SQLite, 6 Tablas)**
 ```mermaid
 erDiagram
   USUARIO ||--o{ ADULTO_MAYOR : registra
@@ -71,7 +71,7 @@ erDiagram
   RECORDATORIO ||--o{ HISTORIAL : registra
 ```
 
-## 3. Lo que falta por desarrollar
+## 3. Lo que Falta por Desarrollar
 
 Cada archivo pendiente trae en su comentario superior **qué debe mostrar y el código exacto para conectarse a los datos**. No hay que tocar la base de datos para construir la interfaz.
 
@@ -85,7 +85,7 @@ Cada archivo pendiente trae en su comentario superior **qué debe mostrar y el c
 | 06 | Horarios | `features/schedules/schedules_screen.dart` | HU-04 | Horarios agrupados por día, "Cambiar horario", "Añadir horario" | 
 | 07 | Historial | `features/history/history_screen.dart` | HU-06 | Semana/mes, agrupado por día, con el estado de cada toma |
 
-**Otras tareas pendientes**
+**Otras Tareas Pendientes**
 - Primera compilación y prueba en celular o emulador (el código base aún no se ha ejecutado).
 - Configurar permisos y receptores de notificaciones en Android → `docs/03_manual_tecnico/configuracion_android.md`.
 - Agregar el logo en `assets/images/logo.png`.
@@ -95,7 +95,7 @@ Cada archivo pendiente trae en su comentario superior **qué debe mostrar y el c
 - Manual técnico en PDF → `tools/generar_manual_pdf.sh` (necesita pandoc y xelatex).
 - Subir a `docs/` los PDF de las actividades 2 y 4.
 
-## 4. Usuario de demostración
+## 4. Usuario de Demostración
 La primera vez que se abre la app se crean datos de ejemplo (se apagan en `lib/core/constants.dart` con `sembrarDatosDemo = false`):
 
 | Dato | Valor |
@@ -106,7 +106,7 @@ La primera vez que se abre la app se crean datos de ejemplo (se apagan en `lib/c
 
 Incluye 3 medicamentos (Losartán, Metformina, Atorvastatina) con horarios y el historial de ayer.
 
-## 5. Cómo ejecutar
+## 5. Cómo Ejecutar
 ```bash
 flutter create . --platforms=android   # solo la primera vez (genera la carpeta android/)
 flutter pub get
@@ -153,7 +153,7 @@ dependencies {
 ```
 `minSdkVersion` debe ser 21 o mayor.
 
-## 6. Reglas para trabajar en equipo
+## 6. Tener en Cuenta
 1. **Una rama por pantalla:** `feature/home`, `feature/medicamentos`, `feature/horarios`, `feature/historial`, `feature/recordatorio`. Se integra a `main` con *pull request* (hay plantilla en `.github/`).
 2. **Solo se edita el archivo de la pantalla asignada.** Si hace falta cambiar `data/`, `services/` o `core/`, avisar al grupo antes.
 3. **Siempre usar los repositorios**; no escribir SQL dentro de las pantallas.
@@ -163,5 +163,5 @@ dependencies {
 7. **Mensajes de commit:** `feat: pantalla de inicio`, `fix: validación del formulario`, `docs: README`.
 8. Reemplazar `PantallaPendiente` por la pantalla real; quitar el emoji 🔧 del comentario y marcar la fila en la tabla de este README.
 
-## 7. Alcance del piloto
+## 7. Alcance del Proyecto Piloto
 Solo Android · datos locales (SQLite) · sin notificaciones a terceros · interfaz accesible · Ley 1581 de 2012 (protección de datos personales).
