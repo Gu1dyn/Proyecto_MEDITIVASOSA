@@ -1,0 +1,29 @@
+name: meditibasosa
+description: App de administración y recordatorio de medicamentos para adultos mayores de Tibasosa.
+publish_to: "none"
+version: 0.2.0+2
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  sqflite: ^2.3.3
+  path: ^1.9.0
+  flutter_local_notifications: ^17.2.2
+  timezone: ^0.9.4
+  crypto: ^3.0.3
+  intl: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
