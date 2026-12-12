@@ -12,3 +12,7 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# Archivos temporales de Gradle
+.gradle/
+**/.gradle/
